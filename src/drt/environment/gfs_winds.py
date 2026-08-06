@@ -13,6 +13,7 @@ import requests
 from numpy.typing import NDArray
 
 from drt.utils.geo import uv_to_speed_direction, wrap_to_360
+from drt.utils.retry import retry
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +56,7 @@ def gfs_forecast_download(
     logger.info("Downloading GFS winds from ERDDAP")
 
     try:
-        response = requests.get(url, timeout=120)
+        response = retry(requests.get, url, timeout=120, max_attempts=3, delay=5.0)
         response.raise_for_status()
     except Exception as e:
         logger.error("GFS download failed: %s", e)

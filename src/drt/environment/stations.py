@@ -29,6 +29,9 @@ def _load_wis_stations() -> pd.DataFrame:
     if _wis_df is None:
         filepath = _get_data_path("drt_env_station_list.xlsx")
         _wis_df = pd.read_excel(filepath, sheet_name="WIS")
+        _wis_df.columns = _wis_df.columns.str.strip()
+        for col in _wis_df.select_dtypes(include="object").columns:
+            _wis_df[col] = _wis_df[col].str.strip()
     return _wis_df
 
 
@@ -37,6 +40,9 @@ def _load_noaa_stations() -> pd.DataFrame:
     if _noaa_df is None:
         filepath = _get_data_path("drt_env_station_list.xlsx")
         _noaa_df = pd.read_excel(filepath, sheet_name="NOAA_Tides")
+        _noaa_df.columns = _noaa_df.columns.str.strip()
+        for col in _noaa_df.select_dtypes(include="object").columns:
+            _noaa_df[col] = _noaa_df[col].str.strip()
     return _noaa_df
 
 

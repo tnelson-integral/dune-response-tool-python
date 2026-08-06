@@ -35,10 +35,7 @@ dependencies = [
 
 [project.optional-dependencies]
 gui = [
-    "streamlit>=1.28",
-    "streamlit-folium>=0.15",
-    "plotly>=5.15",
-    "folium>=0.14",
+    "PyQt6>=6.5",
 ]
 dev = [
     "pytest>=7.4",
@@ -47,6 +44,9 @@ dev = [
     "responses>=0.23",
     "ruff>=0.1",
     "mypy>=1.5",
+]
+build = [
+    "pyinstaller>=6.0",
 ]
 
 [project.scripts]

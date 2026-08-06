@@ -14,6 +14,7 @@ from numpy.typing import NDArray
 
 from drt.physics.wave_transform import transform_waves
 from drt.utils.geo import wrap_to_360
+from drt.utils.retry import retry
 
 logger = logging.getLogger(__name__)
 
@@ -117,7 +118,7 @@ def _download_ww3(
     )
 
     url = base_url + params
-    response = requests.get(url, timeout=120)
+    response = retry(requests.get, url, timeout=120, max_attempts=3, delay=5.0)
     response.raise_for_status()
 
     # Parse CSV response (skip header rows)

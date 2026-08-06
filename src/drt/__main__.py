@@ -29,12 +29,9 @@ def main() -> None:
 
     if args.gui:
         try:
-            import subprocess
+            from drt.gui.app import main as gui_main
 
-            subprocess.run(
-                [sys.executable, "-m", "streamlit", "run", "src/drt/gui/app.py"],
-                check=True,
-            )
+            gui_main()
         except ImportError:
             print("GUI requires the 'gui' extras: pip install dune-response-tool[gui]")
             sys.exit(1)

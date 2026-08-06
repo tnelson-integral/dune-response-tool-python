@@ -33,6 +33,7 @@ def _load_morphology() -> pd.DataFrame:
         filepath = _get_data_path("drt_morphology.xlsx")
         logger.info("Loading morphology database from %s", filepath)
         _morphology_df = pd.read_excel(filepath, sheet_name="Morphology")
+        _morphology_df.columns = _morphology_df.columns.str.strip()
     return _morphology_df
 
 

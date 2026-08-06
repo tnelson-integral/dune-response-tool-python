@@ -15,6 +15,7 @@ from numpy.typing import NDArray
 
 from drt.environment.stations import NOAAStation
 from drt.utils.interpolation import interp1gap
+from drt.utils.retry import retry
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +90,10 @@ def _download_verified(
         "application": "dune_response_tool",
     }
 
-    response = requests.get(NOAA_API_BASE, params=params, timeout=120)
+    response = retry(
+        requests.get, NOAA_API_BASE, params=params, timeout=120,
+        max_attempts=3, delay=5.0,
+    )
     response.raise_for_status()
     data = response.json()
 
@@ -147,7 +151,10 @@ def _download_predictions(
         "application": "dune_response_tool",
     }
 
-    response = requests.get(NOAA_API_BASE, params=params, timeout=120)
+    response = retry(
+        requests.get, NOAA_API_BASE, params=params, timeout=120,
+        max_attempts=3, delay=5.0,
+    )
     response.raise_for_status()
     data = response.json()
 

@@ -15,6 +15,7 @@ from numpy.typing import NDArray
 
 from drt.environment.stations import WISStation
 from drt.physics.wave_transform import transform_waves
+from drt.utils.retry import retry
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +56,7 @@ def wis_download(
     logger.info("Downloading WIS data from %s", url)
 
     try:
-        ds = xr.open_dataset(url)
+        ds = retry(xr.open_dataset, url, max_attempts=3, delay=5.0)
 
         # Convert time and find relevant indices
         wis_time = ds["time"].values

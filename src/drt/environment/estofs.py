@@ -12,6 +12,8 @@ import numpy as np
 import xarray as xr
 from numpy.typing import NDArray
 
+from drt.utils.retry import retry
+
 logger = logging.getLogger(__name__)
 
 ESTOFS_BASE = "https://nomads.ncep.noaa.gov/dods/estofs"
@@ -65,7 +67,7 @@ def _try_download_estofs(
 ) -> NDArray[np.float64] | None:
     """Attempt to download ESTOFS data from a specific URL."""
     try:
-        ds = xr.open_dataset(url, engine="netcdf4")
+        ds = retry(xr.open_dataset, url, engine="netcdf4", max_attempts=3, delay=5.0)
 
         # Find nearest grid point
         if "lat" in ds.dims and "lon" in ds.dims:
