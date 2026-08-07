@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dune-response-tool"
+version = "1.0.0"
+description = "Rapid coastal foredune evolution prediction tool"
+readme = "README.md"
+license = "BSD-3-Clause"
+requires-python = ">=3.11"
+authors = [
+    {name = "Nicholas Cohn", email = "nicholas.t.cohn@erdc.dren.mil"},
+]
+keywords = ["coastal", "dune", "erosion", "morphology", "waves"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "xarray>=2023.1",
+    "netCDF4>=1.6",
+    "requests>=2.28",
+    "pydantic>=2.0",
+    "matplotlib>=3.7",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PyQt6>=6.5",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-mock>=3.11",
+    "responses>=0.23",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+drt = "drt.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/drt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
